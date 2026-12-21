@@ -37,9 +37,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,system-ui,sa
 .wrap>.card:first-child{margin-top:-38px;position:relative}
 .card h2{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .card h2 .n{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--deep);font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px 0 6px}
+.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:12px 0 6px}
 label.f:first-of-type{margin-top:0}
-label.f small{font-weight:500;color:#B3A79C}
+.f small{font-weight:500;color:#B3A79C}
 input[type=text],input[type=tel],textarea{width:100%;font:16px Alexandria,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s}
 input:focus,textarea:focus{border-color:var(--gold)}
 input[type=tel]{direction:ltr;text-align:right}
@@ -81,7 +81,12 @@ select:disabled{opacity:.55}
   <form id="f" novalidate>
     <section class="card">
       <h2><span class="n">1</span>بيانات الزيارة</h2>
-      <div class="f" style="margin-top:0" id="svcLbl">نوع الخدمة</div>
+      <label class="f" for="name" style="margin-top:0">الاسم <small>(اختياري)</small></label>
+      <input type="text" id="name" name="name" autocomplete="off" maxlength="60">
+      <label class="f" for="phone">رقم الجوال <small>(اختياري)</small></label>
+      <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="off" placeholder="05XXXXXXXX" maxlength="14">
+      <div class="err" id="phoneErr" style="display:none">اكتب الرقم بالشكل 05XXXXXXXX أو اتركه فاضي</div>
+      <div class="f" style="margin-top:16px" id="svcLbl">نوع الخدمة</div>
       <div class="group" data-name="service" data-req="1">
         <div class="chips" role="group" aria-labelledby="svcLbl"></div>
         <div class="err">اختر نوع الخدمة</div>
@@ -96,11 +101,6 @@ select:disabled{opacity:.55}
           <select id="tech" name="tech" disabled><option value="">اختر الخدمة أول</option></select>
         </div>
       </div>
-      <label class="f" for="name" style="margin-top:16px">الاسم <small>(اختياري)</small></label>
-      <input type="text" id="name" name="name" autocomplete="off" maxlength="60">
-      <label class="f" for="phone">رقم الجوال <small>(اختياري)</small></label>
-      <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="off" placeholder="05XXXXXXXX" maxlength="14">
-      <div class="err" id="phoneErr" style="display:none">اكتب الرقم بالشكل 05XXXXXXXX أو اتركه فاضي</div>
     </section>
 
     <section class="card">
